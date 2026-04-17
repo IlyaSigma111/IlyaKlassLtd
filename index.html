@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IlyaKlass - Интерактивные викторины</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #06080d;
+            color: rgba(255,255,255,0.95);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .bg-orbs {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; overflow: hidden;
+            background: radial-gradient(ellipse at 20% 50%, #0d1025 0%, #06080d 100%);
+        }
+        
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); opacity: 0.35;
+        }
+        
+        .orb-1 { width: 400px; height: 400px; background: #667eea; top: -100px; left: -100px; animation: float 20s infinite; }
+        .orb-2 { width: 300px; height: 300px; background: #764ba2; bottom: -50px; right: -50px; animation: float 15s infinite reverse; }
+        .orb-3 { width: 200px; height: 200px; background: #4ade80; top: 50%; left: 50%; animation: float 18s infinite; }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(50px, -50px); }
+            50% { transform: translate(-30px, 30px); }
+            75% { transform: translate(-50px, -30px); }
+        }
+        
+        .container {
+            position: relative; z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .logo-orb {
+            width: 120px; height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 30px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 60px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .card h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card h2 span { font-size: 28px; }
+        
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .download-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .download-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+        
+        .download-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .download-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .download-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(74,222,128,0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            box-shadow: none;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+        }
+        
+        .feature-item span:first-child { font-size: 24px; }
+        
+        .instructions {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .instructions h2 { color: #a5b4fc; }
+        
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        
+        .step:last-child { margin-bottom: 0; }
+        
+        .step-num {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .step-text {
+            padding-top: 4px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .step-text strong { color: #fff; }
+        
+        .web-link {
+            display: block;
+            text-align: center;
+            margin: 40px 0;
+            font-size: 18px;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .web-link a {
+            color: #4ade80;
+            text-decoration: none;
+        }
+        
+        .web-link a:hover { text-decoration: underline; }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 36px; }
+            .subtitle { font-size: 16px; }
+            .card { padding: 25px; }
+            .download-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo-orb">🎮</div>
+            <h1>IlyaKlass</h1>
+            <p class="subtitle">Интерактивные викторины для ведущего и игроков</p>
+        </div>
+        
+        <div class="web-link">
+            Играть в браузере: <a href="https://ilyaklass.vercel.app" target="_blank">ilyaklass.vercel.app</a>
+        </div>
+        
+        <div class="card">
+            <h2><span>📥</span> Скачать приложение</h2>
+            <div class="download-grid">
+                <div class="download-item">
+                    <div class="download-icon">🖥️</div>
+                    <div class="download-title">Компьютер (Windows)</div>
+                    <div class="download-desc">Установщик для Windows</div>
+                    <a href="IlyaKlass-Setup.exe" class="btn" download>Скачать</a>
+                </div>
+                <div class="download-item">
+                    <div class="download-icon">📱</div>
+                    <div class="download-title">Android (планшет/телефон)</div>
+                    <div class="download-desc">Приложение для Android</div>
+                    <a href="IlyaKlass-Android.apk" class="btn" download>Скачать APK</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card instructions">
+            <h2><span>📱</span> Как установить на iPhone/iPad?</h2>
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 25px;">
+                Приложение работает через браузер Safari. Создайте ярлык на рабочем столе:
+            </p>
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text">Откройте <strong>Safari</strong> и перейдите на сайт <strong>ilyaklass.vercel.app</strong></div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text">Нажмите кнопку <strong>«Поделиться»</strong> (прямоугольник со стрелкой вверх) внизу экрана</div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text">Прокрутите вниз и выберите <strong>«На экран домой»</strong></div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-text">Нажмите <strong>«Добавить»</strong> в правом верхнем углу</div>
+            </div>
+            <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-text">Готово! Ярлык <strong>IlyaKlass</strong> появится на рабочем столе</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><span>✨</span> Возможности</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span>🎮</span>
+                    <span>Создание викторин</span>
+                </div>
+                <div class="feature-item">
+                    <span>👥</span>
+                    <span>До 100 игроков</span>
+                </div>
+                <div class="feature-item">
+                    <span>⏱️</span>
+                    <span>Таймер вопросов</span>
+                </div>
+                <div class="feature-item">
+                    <span>📊</span>
+                    <span>Таблица лидеров</span>
+                </div>
+                <div class="feature-item">
+                    <span>🏷️</span>
+                    <span>Теги и поиск</span>
+                </div>
+                <div class="feature-item">
+                    <span>❤️</span>
+                    <span>Избранное</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><span>📖</span> Как играть?</h2>
+            <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                <strong>Ведущий</strong> создаёт викторину на компьютере и запускает игру. 
+                Каждой игре присваивается PIN-код.<br><br>
+                <strong>Игроки</strong> заходят на сайт или открывают приложение, вводят PIN-код и своё имя. 
+                После старта игры отвечают на вопросы, зарабатывая очки!<br><br>
+                <strong>Побеждает</strong> тот, кто наберёт больше всех очков!
+            </p>
+        </div>
+        
+        <footer>
+            IlyaKlass © 2026 | Powered by Supabase
+        </footer>
+    </div>
+</body>
+</html>
